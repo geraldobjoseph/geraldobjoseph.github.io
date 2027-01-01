@@ -11,22 +11,34 @@
   <meta http-equiv="Permissions-Policy"      content="camera=(), microphone=(), geolocation=()" />
 
   <!-- ░░ PRIMARY META ░░ -->
-  <title>Geraldo Joseph — SysOps &amp; DevOps Engineer</title>
-  <meta name="description"  content="SysOps engineer with CompTIA A+ and Network+ credentials, actively transitioning to DevOps. Systems-first thinking, cloud-ready execution." />
+  <title>Geraldo Joseph — SysOps &amp; Infrastructure Engineer</title>
+  <meta name="description"  content="Geraldo Joseph is a SysOps and infrastructure engineer building secure, automated Linux and Windows platforms with Proxmox, Puppet, Terraform and Git-based delivery." />
   <meta name="author"       content="Geraldo Joseph" />
   <meta name="robots"       content="index, follow" />
   <meta name="theme-color"  content="#F7F5F1" />
 
   <!-- ░░ OPEN GRAPH (LinkedIn / social previews) ░░ -->
   <meta property="og:type"        content="website" />
-  <meta property="og:title"       content="Geraldo Joseph — SysOps &amp; DevOps Engineer" />
-  <meta property="og:description" content="Systems-first thinking, cloud-ready execution. Building on A+, Network+, and Security+ to architect, automate, and scale infrastructure." />
+  <meta property="og:title"       content="Geraldo Joseph — SysOps &amp; Infrastructure Engineer" />
+  <meta property="og:description" content="Systems-first thinking, practical infrastructure automation. Explore a multi-platform Proxmox lab managed with Puppet, Terraform, WireGuard and Git workflows." />
   <meta property="og:url"         content="https://geraldobjoseph.github.io" />
 
   <!-- ░░ FONTS ░░ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <script>
+    (() => {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('gj-site-theme'); } catch (_) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 
   <style>
     /* ═══════════════════════════════════════════════════════
@@ -39,16 +51,19 @@
        DESIGN TOKENS
     ═══════════════════════════════════════════════════════ */
     :root {
-      /* Colours */
+      color-scheme: light;
+      /* Light palette */
       --bg:        #F7F5F1;
       --ink:       #0C0C0C;
-      --muted:     #7A7A7A;
-      --accent:    #D63200;
+      --muted:     #696B70;
+      --accent:    #C83B18;
+      --accent-soft: rgba(200, 59, 24, 0.15);
       --rule:      #D8D4CC;
       --card-bg:   #EFECE6;
-      --earned:    #1A7A4A;
-      --progress:  #D63200;
-      --planned:   #7A7A7A;
+      --earned:    #167447;
+      --progress:  #C83B18;
+      --planned:   #696B70;
+      --shadow:    0 18px 48px rgba(15, 23, 42, 0.08);
 
       /* Typography */
       --font-display: 'Syne', sans-serif;
@@ -61,6 +76,21 @@
 
       /* Motion */
       --ease: 0.25s ease;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:        #0B1220;
+      --ink:       #E8EDF5;
+      --muted:     #A0AEC0;
+      --accent:    #FF795C;
+      --accent-soft: rgba(255, 121, 92, 0.19);
+      --rule:      #263449;
+      --card-bg:   #121E30;
+      --earned:    #62D6A2;
+      --progress:  #FF795C;
+      --planned:   #A0AEC0;
+      --shadow:    0 18px 48px rgba(0, 0, 0, 0.28);
     }
 
     /* ═══════════════════════════════════════════════════════
@@ -78,6 +108,7 @@
       font-weight: 300;
       line-height: 1.6;
       overflow-x: hidden;
+      transition: background-color var(--ease), color var(--ease);
     }
 
     /* Respect user's motion preferences */
@@ -150,9 +181,38 @@
     /* Desktop links */
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2.1rem;
       list-style: none;
+      margin-left: auto;
     }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-left: 1.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 2.45rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--card-bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--ease), color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-icon { font-size: 1rem; line-height: 1; }
 
     .nav-links a {
       font-family: var(--font-mono);
@@ -258,6 +318,33 @@
       line-height: 1.5;
     }
     .hero-title strong { font-weight: 500; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      padding: 0.75rem 1.15rem;
+      border: 1px solid var(--ink);
+      color: var(--bg);
+      background: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background var(--ease), color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+    .hero-action:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hero-action.secondary { color: var(--ink); background: transparent; }
+    .hero-action.secondary:hover { color: #fff; }
 
     .hero-arrow {
       font-family: var(--font-mono);
@@ -428,7 +515,7 @@
     .cert-card.in-progress .cert-status { color: var(--progress); }
     .cert-card.in-progress .cert-status::before {
       background: var(--progress);
-      box-shadow: 0 0 0 3px rgba(214,50,0,0.15);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .cert-card.planned    .cert-status { color: var(--planned);  }
@@ -604,7 +691,7 @@
       flex-shrink: 0;
     }
     .roadmap-dot.done   { background: var(--earned); color: #fff; }
-    .roadmap-dot.active { background: var(--accent);  color: #fff; box-shadow: 0 0 0 5px rgba(214,50,0,0.12); }
+    .roadmap-dot.active { background: var(--accent);  color: #fff; box-shadow: 0 0 0 5px var(--accent-soft); }
     .roadmap-dot.next   { background: var(--bg); color: var(--muted); border: 1.5px solid var(--rule); }
 
     .roadmap-content-title {
@@ -632,6 +719,104 @@
     .roadmap-tag.done   { background: rgba(26,122,74,0.1);  color: var(--earned);  }
     .roadmap-tag.active { background: rgba(214,50,0,0.1);   color: var(--accent);  }
     .roadmap-tag.next   { background: var(--card-bg);       color: var(--muted);   }
+
+    /* ═══════════════════════════════════════════════════════
+       SELECTED WORK
+    ═══════════════════════════════════════════════════════ */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 1.7rem;
+      background: var(--card-bg);
+      border: 1px solid var(--rule);
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
+    .project-kicker {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .project-title {
+      margin-top: 0.8rem;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .project-desc { margin-top: 0.85rem; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 1.4rem; }
+    .project-tag {
+      padding: 0.28rem 0.55rem;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       LAB PLATFORM MAP
+    ═══════════════════════════════════════════════════════ */
+    .lab-evolution {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .lab-era {
+      padding: 1.5rem;
+      border: 1px solid var(--rule);
+      background: var(--card-bg);
+    }
+    .lab-era.current { border-top: 3px solid var(--earned); }
+    .lab-era-label {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .lab-era h3 { margin-top: 0.65rem; color: var(--ink); font-family: var(--font-display); font-size: 1.2rem; }
+    .lab-era p { margin-top: 0.55rem; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 2.5rem;
+    }
+    .workflow-step {
+      min-width: 0;
+      padding: 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--rule);
+    }
+    .workflow-step span { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .workflow-step strong { display: block; margin-top: 0.45rem; color: var(--ink); font-family: var(--font-display); font-size: 1.05rem; }
+    .workflow-step p { margin-top: 0.3rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+    .lab-platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    .lab-platform-card { padding: 1.2rem; border: 1px solid var(--rule); background: var(--card-bg); }
+    .lab-platform-name { color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+    .lab-platform-role { margin-top: 0.4rem; color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
+    .lab-note { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--card-bg); color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
 
     /* ═══════════════════════════════════════════════════════
        CONTACT
@@ -695,7 +880,6 @@
       font-size: 0.65rem;
       color: var(--muted);
       letter-spacing: 0.08em;
-      /* The secret admin trigger lives here — no visual hint */
       cursor: default;
       user-select: none;
       -webkit-user-select: none;
@@ -707,11 +891,23 @@
       color: var(--muted);
     }
     .footer-tag .arrow { color: var(--accent); }
+    .footer-admin {
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color var(--ease), border-color var(--ease);
+    }
+    .footer-admin:hover { color: var(--accent); border-color: var(--accent); }
 
     /* ═══════════════════════════════════════════════════════
-       HIDDEN ADMIN OVERLAY
-       Activated by triple-clicking the footer copyright text.
-       Actual security = GitHub authentication.
+       SITE EDITOR OVERLAY
     ═══════════════════════════════════════════════════════ */
     #admin-overlay {
       display: none;
@@ -816,15 +1012,16 @@
     }
 
     /* ═══════════════════════════════════════════════════════
-       RESPONSIVE — Mobile nav  ≤ 768px
+       RESPONSIVE — Compact navigation  ≤ 900px
     ═══════════════════════════════════════════════════════ */
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       /* Show hamburger */
       .nav-toggle { display: flex; }
 
       /* Slide-down mobile menu */
       .nav-links {
         display: none;
+        margin-left: 0;
         position: fixed;
         top: var(--nav-h);
         left: 0;
@@ -839,6 +1036,7 @@
       }
 
       .nav-links.open { display: flex; }
+      .nav-actions { margin-left: auto; }
 
       .nav-links li { width: 100%; }
 
@@ -857,15 +1055,24 @@
       /* Hero */
       .hero-bottom { flex-direction: column; align-items: flex-start; margin-top: 2.5rem; }
       .hero-arrow  { display: none; }
+      .nav-links { gap: 0; }
     }
 
     /* ═══════════════════════════════════════════════════════
        RESPONSIVE — Small mobile  ≤ 480px
     ═══════════════════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      .lab-evolution { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 480px) {
       .cert-grid   { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr; }
       .site-footer { flex-direction: column; align-items: center; text-align: center; }
+      .theme-toggle { min-height: 2.35rem; padding: 0.4rem 0.65rem; }
+      .theme-label { display: none; }
+      .workflow { grid-template-columns: 1fr; }
     }
 
     /* ═══════════════════════════════════════════════════════
@@ -885,24 +1092,31 @@
   <nav class="site-nav" role="navigation" aria-label="Main navigation">
     <a href="#top" class="nav-logo" aria-label="Geraldo Joseph — back to top">GJ</a>
 
-    <!-- Hamburger (visible on mobile only) -->
-    <button class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-            aria-label="Open navigation menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
     <ul class="nav-links" id="nav-menu" role="list">
       <li><a href="#about">About</a></li>
-      <li><a href="#certs">Certs</a></li>
+      <li><a href="#certs">Certifications</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Selected work</a></li>
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#lab">Lab</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label" id="theme-label">Dark</span>
+      </button>
+      <button class="nav-toggle"
+              aria-expanded="false"
+              aria-controls="nav-menu"
+              aria-label="Open navigation menu"
+              type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- ░░░░ MAIN CONTENT ░░░░ -->
@@ -911,7 +1125,7 @@
     <!-- ──────────── HERO ──────────── -->
     <section class="hero" id="top" aria-label="Introduction">
       <div class="hero-inner">
-        <p class="hero-eyebrow">SysOps Engineer · DevOps Transition · IT Professional</p>
+        <p class="hero-eyebrow">SysOps · Infrastructure Automation · DevOps in Practice</p>
 
         <h1 class="hero-name">
           Geraldo<span>Joseph</span>
@@ -919,10 +1133,14 @@
 
         <div class="hero-bottom">
           <p class="hero-title">
-            <strong>Systems-first thinking, cloud-ready execution.</strong><br>
-            Building on a solid foundation of A+, Network+, and Security+ to architect, automate, and scale infrastructure the right way.
+            <strong>Build it. Secure it. Automate it. Operate it.</strong><br>
+            I work across Linux and Windows infrastructure, turning hands-on systems experience into repeatable automation and dependable platforms.
           </p>
           <p class="hero-arrow" aria-hidden="true">Scroll to explore</p>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-action" href="#work">Explore selected work</a>
+          <a class="hero-action secondary" href="https://github.com/geraldobjoseph/gops_puppetized_lab" target="_blank" rel="noopener noreferrer">View infrastructure repo ↗</a>
         </div>
       </div>
 
@@ -941,19 +1159,20 @@
           </h2>
           <div class="about-text" style="margin-top:2rem;">
             <p>
-              I'm a SysOps engineer with a strong technical foundation built through hands-on
-              experience and industry-recognised certifications. My work centres on maintaining,
-              securing, and optimising systems — and I'm now actively expanding that into the
-              DevOps space.
+              I'm a SysOps and infrastructure engineer with a systems-first approach to keeping services reliable,
+              secure and supportable. My foundation spans Windows and Linux administration, networking,
+              troubleshooting and security, backed by CompTIA A+, Network+ and Security+ and ISC2 CC.
             </p>
             <p>
-              The transition isn't a pivot — it's a natural evolution. Understanding how
-              infrastructure works at a deep level makes me a better engineer when it comes to
-              automation, CI/CD, and cloud architecture. I build things that last.
+              I'm extending that operational foundation into infrastructure automation and DevOps. In my home lab,
+              I provision and operate virtual infrastructure, manage Linux and Windows systems with Puppet,
+              codify Proxmox resources with Terraform, and use Git-based review and deployment workflows to make
+              changes controlled and repeatable.
             </p>
             <p>
-              Recently earned CompTIA Security+ and actively studying for AWS Cloud Practitioner, with
-              Linux+ queued up next — and deepening Windows/PowerShell skills through hands-on home lab work.
+              I care about the work behind a service being dependable: clear configuration, protected secrets,
+              restricted management access, useful monitoring and documentation that makes systems easier to run.
+              The lab is where I test those practices end to end and publish the evidence.
             </p>
           </div>
         </div>
@@ -965,11 +1184,11 @@
           </div>
           <div class="stat-card">
             <div class="stat-num">1</div>
-            <div class="stat-label">Studying</div>
+            <div class="stat-label">Active study track</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">3+</div>
-            <div class="stat-label">Next in Pipeline</div>
+            <div class="stat-label">Skills in development</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">∞</div>
@@ -1057,7 +1276,7 @@
           <div class="cert-status">Exploring</div>
           <div class="cert-name">Microsoft Certified: Windows Server Hybrid Administrator</div>
           <div class="cert-issuer">Microsoft · Windows Server / Hybrid Cloud</div>
-          <div class="cert-detail">Built a Puppet-managed Windows Server node (WinRM, WireGuard, PowerShell automation) in my home lab to close a Windows/PowerShell gap flagged in a recent interview — now scoping this cert to back that work up formally.</div>
+          <div class="cert-detail">Built a Puppet-managed Windows Server node using WinRM, WireGuard and PowerShell automation. This certification is under consideration to formalise the hybrid administration skills developed through the lab.</div>
           <div class="cert-bar" style="opacity:0.3"><div class="cert-bar-fill"></div></div>
         </div>
 
@@ -1068,79 +1287,167 @@
     <section id="skills" aria-labelledby="skills-heading">
       <div class="section-label" aria-hidden="true">03 — Skills</div>
       <h2 id="skills-heading" class="section-heading reveal">
-        What I bring<br>to the table.
+        Practical capability.<br>Always developing.
       </h2>
 
       <div class="skills-grid reveal">
+        <div>
+          <div class="skill-group-title">Platforms &amp; Operations</div>
+          <div class="skill-tags">
+            <span class="skill-tag core">Windows Server</span>
+            <span class="skill-tag core">Debian / Linux</span>
+            <span class="skill-tag core">Proxmox VE</span>
+            <span class="skill-tag core">System Administration</span>
+            <span class="skill-tag core">systemd</span>
+            <span class="skill-tag core">PostgreSQL</span>
+            <span class="skill-tag core">Redis</span>
+            <span class="skill-tag core">Nginx / Caddy</span>
+          </div>
+        </div>
 
         <div>
-          <div class="skill-group-title">Systems &amp; Infrastructure</div>
+          <div class="skill-group-title">Automation &amp; Delivery</div>
           <div class="skill-tags">
-            <span class="skill-tag core">System Administration</span>
-            <span class="skill-tag core">Network Configuration</span>
-            <span class="skill-tag core">Hardware Troubleshooting</span>
-            <span class="skill-tag core">Windows Server</span>
+            <span class="skill-tag core">Puppet</span>
+            <span class="skill-tag core">Terraform</span>
+            <span class="skill-tag core">Hiera / EYAML</span>
+            <span class="skill-tag core">r10k</span>
+            <span class="skill-tag core">Git</span>
+            <span class="skill-tag core">GitHub Actions</span>
+            <span class="skill-tag core">Bash</span>
             <span class="skill-tag core">PowerShell</span>
-            <span class="skill-tag core">Active Directory</span>
-            <span class="skill-tag core">DNS / DHCP</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-title">Networking &amp; Security</div>
+          <div class="skill-tags">
+            <span class="skill-tag core">WireGuard</span>
             <span class="skill-tag core">TCP/IP</span>
+            <span class="skill-tag core">DNS / DHCP</span>
+            <span class="skill-tag core">Firewall Rules</span>
+            <span class="skill-tag core">SSH / WinRM</span>
+            <span class="skill-tag core">TLS / PKI</span>
+            <span class="skill-tag core">Secrets Management</span>
+            <span class="skill-tag core">IAM Concepts</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-title">Monitoring &amp; Service Platforms</div>
+          <div class="skill-tags">
+            <span class="skill-tag core">Zabbix</span>
+            <span class="skill-tag core">NetBox</span>
+            <span class="skill-tag core">Homepage</span>
+            <span class="skill-tag core">Pi-hole</span>
+            <span class="skill-tag core">Samba</span>
             <span class="skill-tag core">Virtualisation</span>
           </div>
         </div>
 
         <div>
-          <div class="skill-group-title">Security</div>
-          <div class="skill-tags">
-            <span class="skill-tag core">Threat Analysis</span>
-            <span class="skill-tag core">Firewalls &amp; ACLs</span>
-            <span class="skill-tag core">Identity &amp; Access Management</span>
-            <span class="skill-tag core">Incident Response</span>
-            <span class="skill-tag core">ISC2 CC</span>
-            <span class="skill-tag core">Security+</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="skill-group-title">DevOps &amp; Cloud (Building)</div>
-          <div class="skill-tags">
-            <span class="skill-tag core">Linux (Advanced)</span>
-            <span class="skill-tag core">Bash Scripting</span>
-            <span class="skill-tag learning">AWS</span>
-            <span class="skill-tag core">CI/CD Concepts</span>
-            <span class="skill-tag core">Infrastructure as Code</span>
-            <span class="skill-tag core">Docker</span>
-            <span class="skill-tag core">Git</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="skill-group-title">Professional</div>
+          <div class="skill-group-title">Professional Practice</div>
           <div class="skill-tags">
             <span class="skill-tag core">Root Cause Analysis</span>
+            <span class="skill-tag core">Troubleshooting</span>
             <span class="skill-tag core">Documentation</span>
-            <span class="skill-tag core">Ticketing &amp; ITSM</span>
+            <span class="skill-tag core">ITSM / Ticketing</span>
             <span class="skill-tag core">User Support</span>
-            <span class="skill-tag core">Self-Directed Learning</span>
+            <span class="skill-tag core">Continuous Improvement</span>
           </div>
         </div>
 
+        <div>
+          <div class="skill-group-title">Currently Developing</div>
+          <div class="skill-tags">
+            <span class="skill-tag learning">AWS Cloud</span>
+            <span class="skill-tag learning">Cloud Architecture</span>
+            <span class="skill-tag learning">CI/CD depth</span>
+            <span class="skill-tag learning">Infrastructure pipelines</span>
+          </div>
+        </div>
       </div>
 
       <div class="skills-legend reveal">
         <div class="legend-item">
-          <span class="legend-swatch core">■ Core</span>
-          <span>Solid, proven</span>
+          <span class="legend-swatch core">■ Hands-on</span>
+          <span>Used in operations or lab projects</span>
         </div>
         <div class="legend-item">
-          <span class="legend-swatch building">■ Building</span>
-          <span>Actively developing</span>
+          <span class="legend-swatch building">■ Developing</span>
+          <span>Currently studying or expanding</span>
         </div>
       </div>
     </section>
 
+    <!-- ──────────── SELECTED WORK ──────────── -->
+    <section id="work" aria-labelledby="work-heading">
+      <div class="section-label" aria-hidden="true">04 — Selected Work</div>
+      <h2 id="work-heading" class="section-heading reveal">
+        Built, operated<br>and improved.
+      </h2>
+      <p class="about-text reveal" style="margin-top:1.5rem; max-width:760px;">
+        These are practical engineering projects from my lab. They show how I approach infrastructure lifecycle,
+        configuration management, secure access and service delivery—not just which tools I have installed.
+      </p>
+
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-kicker">01 / Infrastructure evolution</div>
+          <h3 class="project-title">From single-host lab to dedicated platforms</h3>
+          <p class="project-desc">
+            The lab began with a compact Kali bare-metal setup and a Puppet master hosted on a Windows Hyper-V VM.
+            It has since evolved onto a dedicated Proxmox host, with separate VMs and containers for configuration
+            management, monitoring, reverse proxying, backups, dashboards, IPAM/DCIM and Windows Server workloads.
+            This gives services clearer boundaries and makes the environment more realistic to operate and troubleshoot.
+          </p>
+          <div class="project-tags"><span class="project-tag">Proxmox VE</span><span class="project-tag">Hyper-V</span><span class="project-tag">Linux</span><span class="project-tag">Windows Server</span></div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-kicker">02 / Configuration management</div>
+          <h3 class="project-title">Cross-platform Puppet automation</h3>
+          <p class="project-desc">
+            Built reusable Puppet modules and Hiera data to manage Debian 13 systems and a Windows Server node.
+            Sensitive values are encrypted with hiera-eyaml; code changes move through a development branch,
+            pull-request validation and production deployment with r10k. Recent work brought the existing NetBox
+            service under Puppet without rebuilding its application environment.
+          </p>
+          <div class="project-tags"><span class="project-tag">Puppet 8</span><span class="project-tag">Hiera EYAML</span><span class="project-tag">r10k</span><span class="project-tag">GitHub Actions</span></div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-kicker">03 / Secure service delivery</div>
+          <h3 class="project-title">Private networking and controlled access</h3>
+          <p class="project-desc">
+            Built a WireGuard management network for Linux and Windows nodes. SSH and Windows Remote Management
+            are constrained to the VPN, service listeners are kept on private interfaces, and Caddy provides
+            HTTPS reverse-proxy access to selected internal applications. Firewall and service configuration
+            are managed as code wherever practical.
+          </p>
+          <div class="project-tags"><span class="project-tag">WireGuard</span><span class="project-tag">Caddy</span><span class="project-tag">Nginx</span><span class="project-tag">Firewalling</span></div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-kicker">04 / Application operations</div>
+          <h3 class="project-title">NetBox deployed and brought under Puppet</h3>
+          <p class="project-desc">
+            Adopted an existing NetBox 4.7.8 installation and codified its configuration, Gunicorn and systemd
+            services, Nginx listener, resolver settings and Caddy integration. PostgreSQL and Redis remain local
+            dependencies; application credentials and Django secrets are supplied through encrypted Hiera data.
+            A second Puppet run completed without changes, demonstrating convergence.
+          </p>
+          <div class="project-tags"><span class="project-tag">NetBox</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Redis</span><span class="project-tag">Puppet</span></div>
+        </article>
+      </div>
+      <p class="reveal" style="margin-top:2rem;">
+        <a href="https://github.com/geraldobjoseph/gops_puppetized_lab" class="contact-link" target="_blank" rel="noopener noreferrer">Explore the infrastructure repository ↗</a>
+      </p>
+    </section>
+
     <!-- ──────────── ROADMAP ──────────── -->
     <section id="roadmap" aria-labelledby="roadmap-heading">
-      <div class="section-label" aria-hidden="true">04 — Career Roadmap</div>
+      <div class="section-label" aria-hidden="true">05 — Career Roadmap</div>
       <h2 id="roadmap-heading" class="section-heading reveal">
         The path.<br>Each step deliberate.
       </h2>
@@ -1169,7 +1476,7 @@
           <div class="roadmap-dot active" aria-label="Current step">→</div>
           <div>
             <div class="roadmap-content-title">AWS Cloud Practitioner / Solutions Architect</div>
-            <div class="roadmap-content-desc">Cloud Practitioner study is underway via Udemy, with the exam date still to be set. Solutions Architect is the natural follow-on, bridging the gap from SysOps to a full DevOps/cloud engineering role.</div>
+            <div class="roadmap-content-desc">Cloud Practitioner study is underway, with the exam date still to be set. Solutions Architect is the natural follow-on, bridging the gap from SysOps to a full DevOps/cloud engineering role.</div>
             <span class="roadmap-tag active">In Progress</span>
           </div>
         </div>
@@ -1201,96 +1508,75 @@
       <h2 id="lab-heading" class="section-heading reveal">
         Infrastructure I<br>actually run.
       </h2>
-
-      <div class="about-text reveal" style="margin-top:2rem; max-width:720px;">
+      <div class="about-text reveal" style="margin-top:2rem; max-width:780px;">
         <p>
-          Beyond certifications, I run a self-managed infrastructure lab that mirrors how
-          production Puppet environments are actually operated: GitOps workflow, encrypted
-          secrets, VPN-gated access, and full observability.
+          My lab is a small, deliberately segmented environment built to practise the full lifecycle of infrastructure:
+          provision compute, configure operating systems, secure access, deliver internal services, monitor them and
+          document the result. It is a working environment, not a collection of screenshots.
         </p>
       </div>
 
-      <!-- Architecture diagram -->
-      <div class="reveal" style="margin-top:3rem; background: var(--card-bg); padding: 2rem; overflow-x:auto;">
-        <svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" style="width:100%; min-width:640px; height:auto;" role="img" aria-label="Lab architecture diagram: Git repo merges to production, pulled by the Puppet master via a scheduled r10k cron job, which manages Linux and Windows agent nodes over WireGuard, feeding Zabbix monitoring">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
-            </marker>
-          </defs>
-
-          <!-- Git Repo -->
-          <rect x="40" y="40" width="220" height="70" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-          <text x="150" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">Git Repo</text>
-          <text x="150" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">dev → PR → production</text>
-
-          <!-- Puppet Master -->
-          <rect x="360" y="40" width="220" height="90" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-          <text x="470" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">Puppet Master</text>
-          <text x="470" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">r10k_cron: scheduled deploy</text>
-          <text x="470" y="102" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">puppetserver + hiera-eyaml</text>
-
-          <line x1="260" y1="75" x2="352" y2="75" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-          <!-- Linux Agent Node -->
-          <rect x="660" y="30" width="200" height="70" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-          <text x="760" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">Linux Node</text>
-          <text x="760" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">home lab VPS, SSH hardened</text>
-
-          <!-- Windows Agent Node -->
-          <rect x="660" y="120" width="200" height="70" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-          <text x="760" y="148" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">Windows Node</text>
-          <text x="760" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">WinRM, locked to VPN subnet</text>
-
-          <line x1="580" y1="65" x2="652" y2="60" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-          <line x1="580" y1="105" x2="652" y2="150" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-          <text x="616" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--accent)">VPN</text>
-
-          <!-- Zabbix -->
-          <rect x="460" y="330" width="220" height="70" fill="var(--bg)" stroke="var(--earned)" stroke-width="1.5"/>
-          <text x="570" y="360" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--earned)">Zabbix Monitoring</text>
-          <text x="570" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">LLD, triggers, dashboards</text>
-
-          <line x1="470" y1="130" x2="540" y2="322" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <line x1="760" y1="190" x2="620" y2="322" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
-        </svg>
+      <div class="lab-evolution reveal">
+        <article class="lab-era">
+          <div class="lab-era-label">Earlier environment</div>
+          <h3>Learning on a compact footprint</h3>
+          <p>A Kali bare-metal host and a Puppet master running inside a Windows Hyper-V VM. This stage built the foundation in Linux, Windows virtualisation and configuration management.</p>
+        </article>
+        <article class="lab-era current">
+          <div class="lab-era-label">Current environment</div>
+          <h3>Dedicated roles on Proxmox VE</h3>
+          <p>A dedicated bare-metal Proxmox host now runs separate VMs and containers for core services. Workloads have clearer boundaries, independent service lifecycles and a more realistic operational model.</p>
+        </article>
       </div>
 
-      <!-- Highlight cards -->
-      <div class="cert-grid" style="margin-top:2rem;">
-        <div class="cert-card earned reveal">
-          <div class="cert-status">Live</div>
-          <div class="cert-name">GitOps Pipeline</div>
-          <div class="cert-detail">Dev/production branch workflow with PR review; the Puppet master pulls and deploys production automatically via a scheduled r10k cron job — no external CI has standing access to the lab network.</div>
-        </div>
-        <div class="cert-card earned reveal">
-          <div class="cert-status">Live</div>
-          <div class="cert-name">Secrets Management</div>
-          <div class="cert-detail">All sensitive data (VPN keys, credentials) encrypted at rest via hiera-eyaml, never stored in plaintext in the repo.</div>
-        </div>
-        <div class="cert-card earned reveal">
-          <div class="cert-status">Live</div>
-          <div class="cert-name">Zero-Trust Access</div>
-          <div class="cert-detail">SSH, the Puppet master, and Windows WinRM are all restricted to devices on the WireGuard tunnel — no public-facing admin interfaces, and firewall rules are Puppet-managed, not hand-maintained.</div>
-        </div>
-        <div class="cert-card earned reveal">
-          <div class="cert-status">Live</div>
-          <div class="cert-name">Full Observability</div>
-          <div class="cert-detail">Zabbix with Low-Level Discovery auto-monitors Docker containers, plus custom checks for Puppet Server JVM health and r10k deploy freshness.</div>
-        </div>
+      <div class="section-label" style="margin-top:3.5rem; margin-bottom:1.25rem;">Delivery workflow</div>
+      <div class="workflow reveal" aria-label="Infrastructure change and deployment workflow">
+        <div class="workflow-step"><span>01 / Source</span><strong>Git repository</strong><p>Work is developed on a dedicated branch.</p></div>
+        <div class="workflow-step"><span>02 / Review</span><strong>Pull request + CI</strong><p>Changes are reviewed and validation runs before merge.</p></div>
+        <div class="workflow-step"><span>03 / Release</span><strong>Production + r10k</strong><p>The Puppet master deploys the production environment.</p></div>
+        <div class="workflow-step"><span>04 / Converge</span><strong>Puppet agents</strong><p>Linux and Windows nodes apply their desired configuration over WireGuard.</p></div>
+      </div>
+
+      <div class="section-label" style="margin-top:3.5rem; margin-bottom:1.25rem;">Platform inventory</div>
+      <div class="lab-platform-grid">
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Proxmox VE</h3><p class="lab-platform-role">Bare-metal hypervisor hosting the lab's VMs and LXC containers.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Puppet Master</h3><p class="lab-platform-role">Dedicated Debian VM running Puppet Server, r10k and Hiera EYAML.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Zabbix</h3><p class="lab-platform-role">Dedicated monitoring service for infrastructure health and agent data. Trigger quality, thresholds and notifications are active improvement areas.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Proxy01 / Caddy</h3><p class="lab-platform-role">HTTPS reverse proxy for selected internal services, including Homepage and NetBox.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Backup01</h3><p class="lab-platform-role">Dedicated Debian backup target providing Samba shares for Windows and Linux backup workflows.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Homepage</h3><p class="lab-platform-role">Central dashboard with service links and Proxmox resource widgets.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">Windows Server</h3><p class="lab-platform-role">Windows Server 2022 Core managed with Puppet, WireGuard and the Zabbix agent; WinRM is VPN-restricted.</p></article>
+        <article class="lab-platform-card"><h3 class="lab-platform-name">NetBox</h3><p class="lab-platform-role">NetBox 4.7.8 deployed as a dedicated service with PostgreSQL, Redis, Gunicorn and Nginx.</p></article>
+      </div>
+
+      <div class="project-grid" style="margin-top:2rem;">
+        <article class="project-card reveal">
+          <div class="project-kicker">Security by design</div>
+          <h3 class="project-title">VPN-gated administration</h3>
+          <p class="project-desc">WireGuard provides the private management path. Administrative access is not exposed as public SSH or WinRM endpoints, and service listeners are scoped to the interfaces they need.</p>
+          <div class="project-tags"><span class="project-tag">WireGuard</span><span class="project-tag">SSH</span><span class="project-tag">WinRM</span></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-kicker">Secrets handling</div>
+          <h3 class="project-title">Encrypted configuration data</h3>
+          <p class="project-desc">Sensitive Hiera values are encrypted with hiera-eyaml. The decryption private key remains on the Puppet master; secrets are not embedded in public-facing configuration or ordinary Git history.</p>
+          <div class="project-tags"><span class="project-tag">Hiera</span><span class="project-tag">EYAML</span><span class="project-tag">Puppet</span></div>
+        </article>
+      </div>
+
+      <div class="lab-note reveal">
+        <strong>Operational honesty:</strong> the lab is live and evolving. Monitoring is deployed, while trigger tuning,
+        alert routing and additional runbooks remain ongoing work. I prefer to show what is working and what I am improving
+        rather than describe unfinished capabilities as production-ready.
       </div>
 
       <p class="about-text reveal" style="margin-top:2rem; font-size:0.9rem; color:var(--muted);">
-        This is a private lab — happy to walk through it live or provide scoped, time-limited access on request.
+        This is a private lab. I can walk through the architecture, code and deployment process or arrange scoped,
+        time-limited access for a technical discussion.
       </p>
-
-      <p class="reveal" style="margin-top:1.5rem;">
-        <a href="https://github.com/geraldobjoseph/puppet-lab-writeup"
-           class="contact-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Read the full write-up ↗
-        </a>
+      <p class="reveal" style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:1.5rem;">
+        <a href="https://github.com/geraldobjoseph/puppet-lab-writeup" class="contact-link" target="_blank" rel="noopener noreferrer">Read the lab write-up ↗</a>
+        <a href="https://github.com/geraldobjoseph/gops_puppetized_lab" class="contact-link" target="_blank" rel="noopener noreferrer">Browse Puppet and Terraform code ↗</a>
       </p>
     </section>
 
@@ -1323,21 +1609,17 @@
 
   <!-- ░░░░ FOOTER ░░░░ -->
   <footer class="site-footer">
-    <!--
-      SECRET: Triple-click this copyright text to open the admin panel.
-      Real security is handled by GitHub authentication.
-    -->
     <span class="footer-copy" id="footer-copy">
       © <span id="footer-year"></span> Geraldo Joseph. All rights reserved.
     </span>
     <span class="footer-tag">SysOps <span class="arrow">→</span> DevOps</span>
+    <button class="footer-admin" id="admin-open" type="button">Site editor</button>
   </footer>
 
-  <!-- ░░░░ HIDDEN ADMIN OVERLAY ░░░░ -->
+  <!-- ░░░░ SITE EDITOR OVERLAY ░░░░ -->
   <!--
-    This panel is invisible until triggered (triple-click on footer copyright).
-    Clicking "Edit on GitHub" requires GitHub login — that IS the security layer.
-    Update the repo URL below if your repository name changes.
+    This panel provides shortcuts to the GitHub-hosted source and browser editor.
+    GitHub account permissions control who can commit changes; this shortcut is not an authentication boundary.
   -->
   <div id="admin-overlay"
        role="dialog"
@@ -1345,12 +1627,18 @@
        aria-label="Site admin panel"
        aria-hidden="true">
     <div class="admin-panel">
-      <h2>⚙ Admin — Edit Site</h2>
+      <h2 id="admin-heading">⚙ Site editor</h2>
       <p>
-        GitHub sign-in is required to make changes. Choose where you want to edit.
-        Your changes go live automatically after a commit.
+        Use the browser editor for quick changes or the VS Code-style editor for larger updates.
+        Sign in to GitHub to commit; GitHub Pages publishes the site after its deployment completes.
       </p>
       <div class="admin-links">
+        <a class="admin-link"
+           href="https://github.dev/geraldobjoseph/geraldobjoseph.github.io"
+           target="_blank"
+           rel="noopener noreferrer">
+          ◫ &nbsp; Open browser editor (VS Code)
+        </a>
         <!--
           UPDATE THIS URL if your repo is not geraldobjoseph/geraldobjoseph.github.io
           Pattern: https://github.com/USERNAME/REPO/edit/BRANCH/index.html
@@ -1359,7 +1647,7 @@
            href="https://github.com/geraldobjoseph/geraldobjoseph.github.io/edit/main/index.html"
            target="_blank"
            rel="noopener noreferrer">
-          ✎ &nbsp; Edit index.html on GitHub
+          ✎ &nbsp; Quick edit index.html on GitHub
         </a>
         <a class="admin-link"
            href="https://github.com/geraldobjoseph/geraldobjoseph.github.io"
@@ -1368,7 +1656,7 @@
           ⌂ &nbsp; Repository Dashboard
         </a>
       </div>
-      <button class="admin-close" id="admin-close">✕ &nbsp; Close panel</button>
+      <button class="admin-close" id="admin-close">✕ &nbsp; Close editor panel</button>
     </div>
   </div>
 
@@ -1377,6 +1665,33 @@
        AUTO COPYRIGHT YEAR
     ───────────────────────────────────────────────────── */
     document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    /* ─────────────────────────────────────────────────────
+       THEME SWITCH — remembers the visitor's preference
+    ───────────────────────────────────────────────────── */
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, savePreference = false) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+      themeIcon.textContent = isDark ? '☀' : '☾';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      themeColorMeta.setAttribute('content', isDark ? '#0B1220' : '#F7F5F1');
+      if (savePreference) {
+        try { localStorage.setItem('gj-site-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      }
+    }
+
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    });
 
     /* ─────────────────────────────────────────────────────
        SCROLL REVEAL
@@ -1444,31 +1759,15 @@
       if (e.key !== 'Escape') return;
       navToggle.setAttribute('aria-expanded', 'false');
       navMenu.classList.remove('open');
-      closeAdmin();
+      if (adminOverlay.classList.contains('open')) closeAdmin();
     });
 
     /* ─────────────────────────────────────────────────────
-       HIDDEN ADMIN PANEL
-       Trigger: triple-click the footer copyright text
-       Security: GitHub login handles authentication
+       SITE EDITOR PANEL
     ───────────────────────────────────────────────────── */
-    const footerCopy   = document.getElementById('footer-copy');
+    const adminOpenBtn = document.getElementById('admin-open');
     const adminOverlay = document.getElementById('admin-overlay');
     const adminCloseBtn = document.getElementById('admin-close');
-
-    let clickCount = 0;
-    let clickTimer = null;
-
-    footerCopy.addEventListener('click', () => {
-      clickCount++;
-      clearTimeout(clickTimer);
-      // Reset counter after 700ms of no clicks
-      clickTimer = setTimeout(() => { clickCount = 0; }, 700);
-      if (clickCount >= 3) {
-        clickCount = 0;
-        openAdmin();
-      }
-    });
 
     function openAdmin() {
       adminOverlay.classList.add('open');
@@ -1479,9 +1778,10 @@
     function closeAdmin() {
       adminOverlay.classList.remove('open');
       adminOverlay.setAttribute('aria-hidden', 'true');
-      footerCopy.focus();
+      adminOpenBtn.focus();
     }
 
+    adminOpenBtn.addEventListener('click', openAdmin);
     adminCloseBtn.addEventListener('click', closeAdmin);
 
     // Click outside the panel to close
